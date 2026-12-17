@@ -61,7 +61,7 @@ export default function HomePage() {
       {/* Popular Destinations Section matching TripNext layout */}
       <section className="section-block container" aria-labelledby="popular-destinations-heading">
         <div className="section-header-centered">
-          <div style={{ width: '96px' }} aria-hidden="true" />
+          <div className="section-spacer-left" aria-hidden="true" />
           <div className="section-title-lines">
             <div className="section-heading-row">
               <h2 id="popular-destinations-heading">

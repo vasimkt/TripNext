@@ -145,23 +145,12 @@ export default function PrintableItinerary({ tripPlan }) {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
               {(day.schedule || []).map((item, idx) => (
-                <div
-                  key={`${day.day}-${idx}`}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '100px 1fr auto',
-                    gap: '0.75rem',
-                    padding: '0.6rem 0.75rem',
-                    borderRadius: '10px',
-                    background: '#f8fafc',
-                    alignItems: 'center',
-                  }}
-                >
+                <div key={`${day.day}-${idx}`} className="schedule-row">
                   <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--brand-navy)' }}>
                     <Clock size={12} style={{ display: 'inline', marginRight: '4px' }} aria-hidden="true" />
                     {item.time}
                   </span>
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>{item.activity}</div>
                     <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                       {item.place} · {item.travelTime}
@@ -172,7 +161,7 @@ export default function PrintableItinerary({ tripPlan }) {
                       </div>
                     )}
                   </div>
-                  <span className="tag-pill">${item.estimatedCost ?? 0}</span>
+                  <span className="tag-pill" style={{ justifySelf: 'start' }}>${item.estimatedCost ?? 0}</span>
                 </div>
               ))}
             </div>

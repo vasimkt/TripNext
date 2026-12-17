@@ -178,12 +178,13 @@ export default function ProfilePage() {
                     border: activeTrip?._id === trip._id ? '2px solid var(--brand-ocean)' : '1px solid var(--border-subtle)',
                     background: '#fafcfe',
                     display: 'flex',
+                    flexWrap: 'wrap',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     gap: '0.75rem',
                   }}
                 >
-                  <div>
+                  <div style={{ minWidth: 0, flex: '1 1 220px' }}>
                     <div style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.2rem' }}>
                       <span className={`tag-pill ${trip.status === 'completed' ? 'green' : 'amber'}`}>
                         {trip.status}
@@ -197,7 +198,7 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.35rem', flexShrink: 0 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', flexShrink: 0 }}>
                     <button type="button" className="btn-pill btn-outline" onClick={() => setActiveTrip(trip)}>
                       <Printer size={14} aria-hidden="true" /> View / PDF
                     </button>

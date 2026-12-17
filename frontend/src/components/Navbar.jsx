@@ -243,7 +243,7 @@ export default function Navbar() {
                 )}
                 <button type="button" className="btn-pill btn-outline" onClick={handleLogout}>
                   <LogOut size={15} aria-hidden="true" />
-                  <span>Logout</span>
+                  <span className="hide-on-xs">Logout</span>
                 </button>
               </>
             )}
@@ -254,7 +254,7 @@ export default function Navbar() {
               onClick={() => exitDialogRef.current?.showModal()}
               aria-label="Exit TripNext Session"
             >
-              <span>Exit</span>
+              <span className="hide-on-xs">Exit</span>
               <X size={15} aria-hidden="true" />
             </button>
           </div>

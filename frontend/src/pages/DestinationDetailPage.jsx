@@ -29,18 +29,19 @@ export default function DestinationDetailPage() {
   return (
     <div className="container section-block">
       <div className="surface-card" style={{ padding: 0, overflow: 'hidden', marginBottom: '1.5rem' }}>
-        <div style={{ position: 'relative', height: '340px' }}>
+        <div style={{ position: 'relative', minHeight: 'clamp(250px, 34vw, 390px)', display: 'flex', alignItems: 'flex-end' }}>
           <img
             src={destination.imageUrl}
             alt={`${destination.name}, ${destination.country}`}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
           />
           <div
             style={{
-              position: 'absolute',
-              inset: 0,
-              background: 'linear-gradient(180deg, rgba(10,20,35,0.15) 20%, rgba(10,20,35,0.82) 100%)',
-              padding: '2rem',
+              position: 'relative',
+              zIndex: 1,
+              width: '100%',
+              background: 'linear-gradient(180deg, rgba(10,20,35,0.2) 0%, rgba(10,20,35,0.85) 100%)',
+              padding: 'clamp(1.15rem, 3vw, 2.25rem)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'flex-end',
