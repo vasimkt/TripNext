@@ -13,10 +13,12 @@ export default function HomePage() {
   const [sortBy, setSortBy] = useState('popular');
   const [destinations, setDestinations] = useState([]);
   const [featuredPackages, setFeaturedPackages] = useState([]);
+  const [apiNotice, setApiNotice] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     setLoading(true);
+    setApiNotice('');
     Promise.all([
       api.getDestinations({
         category: selectedCategory,
@@ -29,7 +31,9 @@ export default function HomePage() {
         setDestinations(destRes.data.destinations || []);
         setFeaturedPackages((pkgRes.data.packages || []).slice(0, 3));
       })
-      .catch(() => {})
+      .catch((err) => {
+        setApiNotice(err.message || 'Unable to connect to TripNext API.');
+      })
       .finally(() => setLoading(false));
   }, [selectedCategory, sortBy]);
 
@@ -82,6 +86,10 @@ export default function HomePage() {
                 style={{ borderRadius: '18px', background: '#e3ecf4' }}
               />
             ))}
+          </div>
+        ) : apiNotice ? (
+          <div className="alert-banner warning" role="status">
+            <span>{apiNotice}</span>
           </div>
         ) : destinations.length === 0 ? (
           <div className="surface-card" style={{ textAlign: 'center', padding: '2rem' }}>

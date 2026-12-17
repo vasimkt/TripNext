@@ -205,7 +205,7 @@ This repository (`https://github.com/vasimkt/TripNext`) includes production conf
 
 ### Option B: Vercel (Static React SPA + Serverless Express API)
 1. Import `vasimkt/TripNext` in [Vercel](https://vercel.com/new).
-2. Vercel automatically detects `vercel.json` (`frontend/dist` + `/api/index.js`).
+2. Vercel automatically detects `vercel.json` (`frontend/dist` + `/api/[...all].js`).
 3. Add environment variables in Vercel Project Settings:
    - `MONGODB_URI` (MongoDB Atlas URI)
    - `JWT_SECRET` (any long random string)
@@ -214,8 +214,8 @@ This repository (`https://github.com/vasimkt/TripNext`) includes production conf
 4. Click **Deploy**.
 
 ### Option C: Docker / Railway / Fly.io
-Build and run anywhere using the included `Dockerfile`:
+Build and run anywhere using the included `docker/Dockerfile`:
 ```bash
-docker build -t tripnext .
+docker build -f docker/Dockerfile -t tripnext .
 docker run -p 5000:5000 -e MONGODB_URI="your_atlas_uri" -e JWT_SECRET="your_secret" tripnext
 ```

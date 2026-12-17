@@ -21,7 +21,9 @@ async function ensureConnected() {
 }
 
 module.exports = async (req, res) => {
-  if (req.url === '/api/health' || req.url === '/api/health/') {
+  const pathUrl = (req.url || '').split('?')[0];
+
+  if (pathUrl === '/api/health' || pathUrl === '/api/health/') {
     return res.status(200).json({
       success: true,
       service: 'TripNext API',
