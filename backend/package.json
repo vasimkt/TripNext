@@ -1,0 +1,27 @@
+{
+  "name": "tripnext-backend",
+  "version": "1.0.0",
+  "description": "TripNext — Unified Tourist Hub & Travel Agency Package Aggregator Portal Backend",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "dev:demo": "node src/scripts/runDemoServer.js",
+    "seed": "node src/utils/seedData.js",
+    "test": "node --test src/tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "nodemon": "^3.1.9"
+  }
+}

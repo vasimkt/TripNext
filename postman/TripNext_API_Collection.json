@@ -1,0 +1,337 @@
+{
+  "info": {
+    "name": "TripNext MERN API Collection",
+    "_postman_id": "a9e4e21b-5b89-4c76-9f63-tripnext2026",
+    "description": "Complete REST API collection for TripNext — Unified Tourist Hub & Travel Agency Package Aggregator Portal. Covers Auth, Destinations, AI Guides, Unified Agency Package Hub, Smart Situation Matcher, Package Comparison, Gemini AI Trip Planner + Google Maps Routes, Budget & Expense Tracker, and Admin Dashboard.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "agencyToken", "value": "" },
+    { "key": "packageId1", "value": "" },
+    { "key": "packageId2", "value": "" },
+    { "key": "tripId", "value": "" },
+    { "key": "expenseId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0. Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "1. Auth & User Module",
+      "item": [
+        {
+          "name": "Register Traveller",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jordan Hayes\",\n  \"email\": \"jordan@example.com\",\n  \"password\": \"TripNext@123\",\n  \"role\": \"user\",\n  \"city\": \"Boston\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login Traveller (Auto-saves token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res?.data?.token) pm.collectionVariables.set('token', res.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@tripnext.com\",\n  \"password\": \"TripNext@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin (Auto-saves adminToken)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res?.data?.token) pm.collectionVariables.set('adminToken', res.data.token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@tripnext.com\",\n  \"password\": \"TripNext@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Update Profile & Preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Seattle\",\n  \"preferences\": {\n    \"defaultTravelType\": \"family-friendly\",\n    \"interests\": [\"Culture\", \"Food\", \"Nature\"],\n    \"accessibilityNeeds\": [\"step-free-hotels\"]\n  }\n}"
+            },
+            "url": "{{baseUrl}}/auth/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Destinations & Travel Guides",
+      "item": [
+        {
+          "name": "Get Destinations (Filter & Sort)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/destinations?category=All&sort=popular"
+          }
+        },
+        {
+          "name": "Get AI Destination Recommendations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/destinations/recommendations?budget=1600&days=5&interest=Beaches&travelType=honeymoon"
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/destinations/categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Unified Agency Package Hub",
+      "item": [
+        {
+          "name": "List All Agency Packages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const pkgs = pm.response.json()?.data?.packages || [];",
+                  "if (pkgs[0]) pm.collectionVariables.set('packageId1', pkgs[0]._id);",
+                  "if (pkgs[1]) pm.collectionVariables.set('packageId2', pkgs[1]._id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/packages"
+          }
+        },
+        {
+          "name": "Smart Situation-Based Package Matcher",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"budgetMax\": 1800,\n  \"travelType\": \"senior-friendly\",\n  \"durationDays\": 5,\n  \"startingLocation\": \"New York\",\n  \"travellers\": 2,\n  \"interests\": [\"Heritage\", \"Culture\"],\n  \"season\": \"Spring\",\n  \"accessibilityNeeds\": [\"wheelchair-accessible\", \"step-free-hotels\"]\n}"
+            },
+            "url": "{{baseUrl}}/packages/match"
+          }
+        },
+        {
+          "name": "Compare Packages Side-by-Side",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"packageIds\": [\"{{packageId1}}\", \"{{packageId2}}\"]\n}"
+            },
+            "url": "{{baseUrl}}/packages/compare"
+          }
+        },
+        {
+          "name": "List Verified Agencies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/agencies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. AI Trip Planner (Gemini + Maps)",
+      "item": [
+        {
+          "name": "Generate & Save AI Trip Plan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const id = pm.response.json()?.data?.tripPlan?._id;",
+                  "if (id) pm.collectionVariables.set('tripId', id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"startingLocation\": \"New York\",\n  \"destination\": \"Santorini\",\n  \"travelDate\": \"2027-05-15\",\n  \"days\": 4,\n  \"travellers\": 2,\n  \"totalBudget\": 2500,\n  \"interestType\": \"Beaches & Culture\",\n  \"travelType\": \"honeymoon\",\n  \"specialConditions\": [\"sunset-views\"],\n  \"save\": true\n}"
+            },
+            "url": "{{baseUrl}}/trips/generate"
+          }
+        },
+        {
+          "name": "Get My Saved & Previous Trip Plans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/trips/my"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Budget & Expense Planner",
+      "item": [
+        {
+          "name": "Get Expenses, Budget Comparison & Warnings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/expenses"
+          }
+        },
+        {
+          "name": "Add Daily Expense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const id = pm.response.json()?.data?.expense?._id;",
+                  "if (id) pm.collectionVariables.set('expenseId', id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Kyoto Bullet Train Day Pass\",\n  \"category\": \"Transportation\",\n  \"amount\": 140,\n  \"date\": \"2026-12-17\",\n  \"paymentMethod\": \"Card\",\n  \"notes\": \"Reserved window seats\"\n}"
+            },
+            "url": "{{baseUrl}}/expenses"
+          }
+        },
+        {
+          "name": "Update Daily Expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 155,\n  \"notes\": \"Upgraded to Green Car seats\"\n}"
+            },
+            "url": "{{baseUrl}}/expenses/{{expenseId}}"
+          }
+        },
+        {
+          "name": "Delete Daily Expense",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/expenses/{{expenseId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin Dashboard & Reports",
+      "item": [
+        {
+          "name": "Admin Analytics & Website Reports",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/analytics"
+          }
+        },
+        {
+          "name": "Admin View All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Admin View All User Trip Plans",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/trips"
+          }
+        },
+        {
+          "name": "Admin Monitor All User Expenses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/expenses"
+          }
+        }
+      ]
+    }
+  ]
+}
