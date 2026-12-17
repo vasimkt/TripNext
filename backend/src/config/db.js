@@ -14,7 +14,8 @@ async function connectDB(options = {}) {
   const useMemory = options.useMemory || process.env.USE_MEMORY_DB === 'true';
 
   if (useMemory) {
-    const { MongoMemoryServer } = require('mongodb-memory-server');
+    const memPkg = 'mongodb-memory-server';
+    const { MongoMemoryServer } = require(memPkg);
     memoryServer = await MongoMemoryServer.create();
     const uri = memoryServer.getUri('tripnext');
     await mongoose.connect(uri);

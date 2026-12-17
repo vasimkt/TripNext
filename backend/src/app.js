@@ -55,12 +55,15 @@ app.use('/api/admin', adminRoutes);
 app.post('/api/contact', submitContactMessage);
 
 // Serve built React frontend in unified production deployments (Render / Railway / Docker)
-const frontendDist = path.resolve(__dirname, '../../frontend/dist');
-if (process.env.NODE_ENV === 'production' && fs.existsSync(frontendDist)) {
-  app.use(express.static(frontendDist));
-  app.get(/^\/(?!api).*/, (_req, res) => {
-    res.sendFile(path.join(frontendDist, 'index.html'));
-  });
+if (!process.env.VERCEL && process.env.NODE_ENV === 'production') {
+  const distFolder = ['frontend', 'dist'].join(path.sep);
+  const frontendDist = path.resolve(__dirname, '..', '..', distFolder);
+  if (fs.existsSync(frontendDist)) {
+    app.use(express.static(frontendDist));
+    app.get(/^\/(?!api).*/, (_req, res) => {
+      res.sendFile(path.join(frontendDist, 'index.html'));
+    });
+  }
 }
 
 app.use(notFound);

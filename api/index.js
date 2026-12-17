@@ -21,6 +21,24 @@ async function ensureConnected() {
 }
 
 module.exports = async (req, res) => {
+  if (req.url === '/api/health' || req.url === '/api/health/') {
+    return res.status(200).json({
+      success: true,
+      service: 'TripNext API',
+      status: 'healthy',
+      databaseConfigured: Boolean(process.env.MONGODB_URI),
+      timestamp: new Date().toISOString(),
+    });
+  }
+
+  if (!process.env.MONGODB_URI) {
+    return res.status(503).json({
+      success: false,
+      message:
+        'Database not connected yet: add MONGODB_URI in Vercel Project Settings -> Environment Variables (or connect MongoDB Atlas from Vercel Marketplace) and redeploy.',
+    });
+  }
+
   try {
     await ensureConnected();
     return app(req, res);
