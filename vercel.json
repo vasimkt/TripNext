@@ -4,6 +4,7 @@
   "buildCommand": "npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index?__path=/api/$1" },
     { "source": "/((?!api/|assets/|images/|.*\\..*).*)", "destination": "/index.html" }
   ]
 }

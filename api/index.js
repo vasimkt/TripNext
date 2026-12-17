@@ -20,8 +20,19 @@ async function ensureConnected() {
   await connectionPromise;
 }
 
+function restoreRewrittenUrl(req) {
+  const urlObj = new URL(req.url || '/', 'http://localhost');
+  if (urlObj.searchParams.has('__path')) {
+    const originalPath = urlObj.searchParams.get('__path') || '/api';
+    urlObj.searchParams.delete('__path');
+    const remainingQs = urlObj.searchParams.toString();
+    req.url = `${originalPath}${remainingQs ? `?${remainingQs}` : ''}`;
+  }
+  return (req.url || '').split('?')[0];
+}
+
 module.exports = async (req, res) => {
-  const pathUrl = (req.url || '').split('?')[0];
+  const pathUrl = restoreRewrittenUrl(req);
 
   if (pathUrl === '/api/health' || pathUrl === '/api/health/') {
     return res.status(200).json({
